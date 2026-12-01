@@ -1,3 +1,4 @@
+// nolint:gochecknoinits,lll
 package conf
 
 import (
@@ -9,7 +10,6 @@ import (
 	"github.com/txix-open/jsonschema"
 )
 
-//nolint:gochecknoinits
 func init() {
 	schema.CustomGenerators.Register("logLevel", func(field reflect.StructField, t *jsonschema.Schema) {
 		t.Type = "string"
