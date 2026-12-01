@@ -1,3 +1,4 @@
+// nolint:gochecknoinits,lll
 package conf
 
 import (
@@ -9,7 +10,6 @@ import (
 	"github.com/txix-open/jsonschema"
 )
 
-//nolint:gochecknoinits
 func init() {
 	schema.CustomGenerators.Register("logLevel", func(field reflect.StructField, t *jsonschema.Schema) {
 		t.Type = "string"
@@ -19,10 +19,10 @@ func init() {
 
 type Remote struct {
 	Database dbx.Config `schema:"Настройка базы данных"`
-	Baseline Baseline
-	LogLevel log.Level `schemaGen:"logLevel" schema:"Уровень логирования"`
+	Baseline Baseline   `schema:"Настройка baseline"`
+	LogLevel log.Level  `schemaGen:"logLevel" schema:"Уровень логирования"`
 }
 
 type Baseline struct {
-	InitialAdminUiToken string
+	InitialAdminUiToken string `schemaGen:"sensitive" schema:"Токен панели администратора, бессрочный токен admin UI, пустое значение отключает baseline"`
 }
