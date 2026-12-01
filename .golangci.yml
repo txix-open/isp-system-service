@@ -18,7 +18,14 @@ linters:
     - varnamelen # очень индивидуально (db)
     - wsl # расставление пробелов очень индивидуально
     - wsl_v5 # расставление пробелов очень индивидуально
+    - godoclint # ругается на // nolint, не удобно
+    - prealloc # слишком аггресивный, в большинстве случаев не требуется
+    - gomodguard # deprecated
+    - goconst # слишком агрессивный
   settings:
+    exhaustruct_v5:
+      allow-empty: true
+      explicit-mode: true
     cyclop:
       max-complexity: 15 # по умолчанию 10 мало
     funlen:
@@ -54,6 +61,13 @@ linters:
       - linters:
           - wrapcheck
         path: transaction # транзакции прозрачны
+      - linters:
+          - unqueryvet
+          - prealloc
+        path: ".*_test\\.go$"
+      - linters:
+          - goconst
+        path: "tests/" # компонентные тесты: фикстуры и моки не выносим в константы
     paths:
       - third_party$
       - builtin$
